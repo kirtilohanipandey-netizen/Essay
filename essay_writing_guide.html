@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essay Writing Masterclass</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #34495e;
+            overflow-x: auto;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            color: white;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .tab.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .content {
+            padding: 30px;
+            min-height: 600px;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #3498db;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .section h3 {
+            color: #34495e;
+            margin: 20px 0 10px 0;
+            font-size: 1.2em;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #a8e6cf 0%, #dcedc1 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .example-box {
+            background: linear-gradient(120deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .checklist {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+        
+        .template-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .peel-visual {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .peel-step {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid;
+        }
+        
+        .peel-step:nth-child(1) { border-top-color: #e74c3c; }
+        .peel-step:nth-child(2) { border-top-color: #f39c12; }
+        .peel-step:nth-child(3) { border-top-color: #27ae60; }
+        .peel-step:nth-child(4) { border-top-color: #3498db; }
+        
+        .transitions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .transition-category {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .transition-category h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .essay-planner {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .planner-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+        }
+        
+        .planner-section textarea {
+            width: 100%;
+            min-height: 80px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            font-family: inherit;
+            resize: vertical;
+        }
+        
+        .planner-section input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tips-list li {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-bar {
+            background: #ecf0f1;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .word-count {
+            text-align: right;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .peel-visual {
+                grid-template-columns: 1fr;
+            }
+            
+            .transitions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Essay Writing Masterclass</h1>
+            <p>Master the art of "Discuss to What Extent" essays with PEEL structure</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab active" onclick="showTab('overview')">📋 Overview</button>
+            <button class="tab" onclick="showTab('structure')">🏗️ Structure</button>
+            <button class="tab" onclick="showTab('peel')">🍊 PEEL Method</button>
+            <button class="tab" onclick="showTab('transitions')">🔗 Transitions</button>
+            <button class="tab" onclick="showTab('planner')">📝 Essay Planner</button>
+            <button class="tab" onclick="showTab('tips')">💡 Pro Tips</button>
+            <button class="tab" onclick="showTab('criteria')">📊 I&S Criteria</button>
+        </div>
+        
+        <div class="content">
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <div class="section">
+                    <h2>Understanding "Discuss to What Extent" Essays</h2>
+                    <div class="highlight">
+                        <strong>Key Question:</strong> How far do you agree with a given statement or proposition?
+                    </div>
+                    
+                    <div class="section">
+                        <h2>📏 The "Extent Meter" - Measuring Your Agreement</h2>
+                        <div style="background: linear-gradient(90deg, #e74c3c 0%, #f39c12 25%, #f1c40f 50%, #2ecc71 75%, #27ae60 100%); height: 40px; border-radius: 20px; margin: 20px 0; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                            <div style="position: absolute; top: 45px; left: 0; font-size: 0.9em; color: #2c3e50;">
+                                <strong>0% - Completely Disagree</strong>
+                            </div>
+                            <div style="position: absolute; top: 45px; left: 25%; font-size: 0.9em; color: #2c3e50; transform: translateX(-50%);">
+                                <strong>25% - Limited Extent</strong>
+                            </div>
+                            <div style="position: absolute; top: 45px; left: 50%; font-size: 0.9em; color: #2c3e50; transform: translateX(-50%);">
+                                <strong>50% - Moderate Extent</strong>
+                            </div>
+                            <div style="position: absolute; top: 45px; left: 75%; font-size: 0.9em; color: #2c3e50; transform: translateX(-50%);">
+                                <strong>75% - Large Extent</strong>
+                            </div>
+                            <div style="position: absolute; top: 45px; right: 0; font-size: 0.9em; color: #2c3e50;">
+                                <strong>100% - Completely Agree</strong>
+                            </div>
+                        </div>
+                        <div style="margin-top: 80px;">
+                            <h3>🎯 Choosing Your Position on the Extent Meter</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin: 20px 0;">
+                                <div style="background: #ffebee; padding: 15px; border-radius: 10px; border-left: 5px solid #e74c3c;">
+                                    <h4 style="color: #c62828;">To No Extent (0-20%)</h4>
+                                    <p>Complete disagreement with overwhelming counter-evidence</p>
+                                </div>
+                                <div style="background: #fff3e0; padding: 15px; border-radius: 10px; border-left: 5px solid #f57c00;">
+                                    <h4 style="color: #f57c00;">To a Limited Extent (21-40%)</h4>
+                                    <p>Mostly disagree with some minor valid points</p>
+                                </div>
+                                <div style="background: #fffde7; padding: 15px; border-radius: 10px; border-left: 5px solid #f9a825;">
+                                    <h4 style="color: #f57f17;">To a Moderate Extent (41-60%)</h4>
+                                    <p>Balanced view with equal supporting and opposing evidence</p>
+                                </div>
+                                <div style="background: #e8f5e8; padding: 15px; border-radius: 10px; border-left: 5px solid #4caf50;">
+                                    <h4 style="color: #2e7d32;">To a Large Extent (61-80%)</h4>
+                                    <p>Mostly agree with strong evidence, few limitations</p>
+                                </div>
+                                <div style="background: #e1f5fe; padding: 15px; border-radius: 10px; border-left: 5px solid #0277bd;">
+                                    <h4 style="color: #01579b;">To a Great Extent (81-100%)</h4>
+                                    <p>Strong agreement with overwhelming supporting evidence</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>What This Question Type Requires:</h3>
+                    <ul style="margin: 15px 0; padding-left: 30px;">
+                        <li>In-depth analysis of all aspects of the debate</li>
+                        <li>Evidence-based reasoning skills</li>
+                        <li>Consideration of both sides of the argument</li>
+                        <li>A clear position on your level of agreement</li>
+                        <li>Demonstration of extensive subject knowledge</li>
+                    </ul>
+                    
+                    <div class="example-box">
+                        <h3>Example Question</h3>
+                        <p><strong>"Discuss to what extent urban planning can effectively address climate change challenges in modern cities."</strong></p>
+                        <p>This requires you to:</p>
+                        <ul>
+                            <li>Examine evidence supporting urban planning's effectiveness</li>
+                            <li>Consider limitations and counterarguments</li>
+                            <li>Reach a balanced conclusion about the extent of effectiveness</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h3>Pre-Writing Checklist</h3>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="understand-question">
+                            <label for="understand-question">I fully understand what the question is asking</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="identify-keywords">
+                            <label for="identify-keywords">I've identified key terms and concepts</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="brainstorm-evidence">
+                            <label for="brainstorm-evidence">I've brainstormed evidence for both sides</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="form-position">
+                            <label for="form-position">I've formed my position on the extent of agreement</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Structure Tab -->
+            <div id="structure" class="tab-content">
+                <div class="section">
+                    <h2>Essay Structure Blueprint</h2>
+                    
+                    <div class="template-box">
+                        <h3>📝 Introduction Structure</h3>
+                        <p><strong>General Statement (1-2 sentences):</strong><br>
+                        Introduce the topic and provide context</p>
+                        <p><strong>Thesis Statement (1-2 sentences):</strong><br>
+                        State your position on the extent of agreement</p>
+                        
+                        <h4>Example Introduction:</h4>
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px; margin: 10px 0;">
+                            <p><em>General Statement:</em> Climate change represents one of the most pressing challenges facing urban areas in the 21st century, with cities contributing significantly to greenhouse gas emissions while simultaneously experiencing the most severe impacts of environmental degradation.</p>
+                            <p><em>Thesis Statement:</em> While urban planning can effectively address certain climate change challenges through sustainable design and green infrastructure, its impact is significantly limited by economic constraints, political barriers, and the scale of global climate systems.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight">
+                        <h3>📖 Body Paragraph Structure (3+ paragraphs minimum)</h3>
+                        <p><strong>Paragraph 1:</strong> Strongest supporting argument<br>
+                        <strong>Paragraph 2:</strong> Second supporting argument or counter-argument<br>
+                        <strong>Paragraph 3:</strong> Counter-argument and evaluation<br>
+                        <strong>Additional paragraphs:</strong> Further evidence and analysis</p>
+                    </div>
+                    
+                    <div class="template-box">
+                        <h3>🎯 Conclusion Structure</h3>
+                        <p><strong>Summary (1-2 sentences):</strong><br>
+                        Briefly restate your main arguments</p>
+                        <p><strong>Final Position (1-2 sentences):</strong><br>
+                        Clearly state your extent of agreement</p>
+                        <p><strong>Final Comment (1-2 sentences):</strong><br>
+                        Broader implications or future considerations</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PEEL Tab -->
+            <div id="peel" class="tab-content">
+                <div class="section">
+                    <h2>The PEEL Method Explained</h2>
+                    
+                    <div class="peel-visual">
+                        <div class="peel-step">
+                            <h3 style="color: #e74c3c;">🎯 POINT</h3>
+                            <p><strong>2-3 lines</strong></p>
+                            <p>Introduce your main argument clearly and concisely</p>
+                        </div>
+                        <div class="peel-step">
+                            <h3 style="color: #f39c12;">💡 EXPLANATION</h3>
+                            <p><strong>3-5 lines</strong></p>
+                            <p>Elaborate on your point using causal language</p>
+                        </div>
+                        <div class="peel-step">
+                            <h3 style="color: #27ae60;">📚 EXAMPLE</h3>
+                            <p><strong>2-3 lines</strong></p>
+                            <p>Provide specific evidence or case studies</p>
+                        </div>
+                        <div class="peel-step">
+                            <h3 style="color: #3498db;">🔗 LINK</h3>
+                            <p><strong>1-2 lines</strong></p>
+                            <p>Connect back to your thesis statement</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h3>PEEL Paragraph Example</h3>
+                        <p><strong style="color: #ffeb3b;">POINT:</strong> Urban planning significantly contributes to climate change mitigation through the implementation of green infrastructure systems. Modern cities increasingly rely on sustainable design principles to reduce their environmental footprint.</p>
+                        
+                        <p><strong style="color: #ffeb3b;">EXPLANATION:</strong> Because of this systematic approach, urban planners can integrate renewable energy systems, green building standards, and efficient public transportation networks. Consequently, cities experience reduced greenhouse gas emissions and improved energy efficiency. Due to comprehensive planning strategies, urban areas can effectively manage resource consumption while promoting sustainable development practices.</p>
+                        
+                        <p><strong style="color: #ffeb3b;">EXAMPLE:</strong> For instance, Copenhagen's urban planning initiatives have resulted in a 40% reduction in carbon emissions since 2005, primarily through cycling infrastructure and district heating systems. Similarly, Singapore's green building program has mandated sustainable construction practices across all new developments.</p>
+                        
+                        <p><strong style="color: #ffeb3b;">LINK:</strong> This evidence demonstrates that urban planning can indeed effectively address climate challenges, supporting the argument that systematic planning approaches yield measurable environmental benefits.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Transitions Tab -->
+            <div id="transitions" class="tab-content">
+                <div class="section">
+                    <h2>Essential Transition Words & Phrases</h2>
+                    
+                    <div class="transitions-grid">
+                        <div class="transition-category">
+                            <h4>🔥 CAUSATION</h4>
+                            <p><strong>Cause:</strong> because, as, since, due to, because of</p>
+                            <p><strong>Effect:</strong> so, therefore, consequently, as a result, thus, hence</p>
+                        </div>
+                        
+                        <div class="transition-category">
+                            <h4>➕ ADDITION</h4>
+                            <p>Additionally, moreover, furthermore, in addition, also, apart from this, as well as</p>
+                        </div>
+                        
+                        <div class="transition-category">
+                            <h4>⚖️ CONTRAST</h4>
+                            <p>However, although, conversely, despite, nevertheless, on the other hand, whereas, while</p>
+                        </div>
+                        
+                        <div class="transition-category">
+                            <h4>📊 COMPARISON</h4>
+                            <p>Similarly, in comparison, correspondingly, equally, in the same way, likewise</p>
+                        </div>
+                        
+                        <div class="transition-category">
+                            <h4>💪 EMPHASIS</h4>
+                            <p>Indeed, in fact, most importantly, unquestionably, it should be noted that</p>
+                        </div>
+                        
+                        <div class="transition-category">
+                            <h4>📝 ILLUSTRATION</h4>
+                            <p>For example, for instance, such as, thus, an example of this is, namely</p>
+                        </div>
+                        
+                        <div class="transition-category">
+                            <h4>🤝 CONCESSION</h4>
+                            <p>Admittedly, although, clearly though, even though, obviously, granted that</p>
+                        </div>
+                        
+                        <div class="transition-category">
+                            <h4>🔚 CONCLUSION</h4>
+                            <p>In conclusion, therefore, in summary, thus, in brief, to conclude, overall</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Planner Tab -->
+            <div id="planner" class="tab-content">
+                <div class="section">
+                    <h2>Interactive Essay Planner</h2>
+                    
+                    <div class="essay-planner">
+                        <div class="planner-section">
+                            <h3>📋 Essay Question</h3>
+                            <input type="text" placeholder="Enter your essay question here..." id="essay-question" onkeyup="updateWordCount('essay-question')">
+                            <div class="word-count" id="essay-question-count">0 words</div>
+                        </div>
+                        
+                        <div class="planner-section">
+                            <h3>📏 Your Extent Position (0-100%)</h3>
+                            <div style="margin-bottom: 15px;">
+                                <label for="extent-slider" style="display: block; margin-bottom: 10px;">Position on Extent Meter:</label>
+                                <input type="range" id="extent-slider" min="0" max="100" value="50" 
+                                       style="width: 100%; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #e74c3c 0%, #f39c12 25%, #f1c40f 50%, #2ecc71 75%, #27ae60 100%); outline: none;" 
+                                       oninput="updateExtentDisplay()">
+                                <div style="text-align: center; margin: 10px 0;">
+                                    <strong id="extent-percentage">50%</strong> - <span id="extent-description">Moderate Extent</span>
+                                </div>
+                            </div>
+                            <textarea placeholder="Justify your extent position. Why this percentage? What evidence supports this level of agreement?" id="extent-justification" onkeyup="updateWordCount('extent-justification')"></textarea>
+                            <div class="word-count" id="extent-justification-count">0 words</div>
+                        </div>
+                        
+                        <div class="planner-section">
+                            <h3>✅ Supporting Arguments (3 minimum)</h3>
+                            <textarea placeholder="List your main supporting arguments with brief evidence..." id="supporting" onkeyup="updateWordCount('supporting')"></textarea>
+                            <div class="word-count" id="supporting-count">0 words</div>
+                        </div>
+                        
+                        <div class="planner-section">
+                            <h3>❌ Counter Arguments</h3>
+                            <textarea placeholder="What are the opposing viewpoints? How will you address them?" id="counter" onkeyup="updateWordCount('counter')"></textarea>
+                            <div class="word-count" id="counter-count">0 words</div>
+                        </div>
+                        
+                        <div class="planner-section">
+                            <h3>📚 Key Evidence & Examples</h3>
+                            <textarea placeholder="List specific examples, case studies, statistics, or expert opinions..." id="evidence" onkeyup="updateWordCount('evidence')"></textarea>
+                            <div class="word-count" id="evidence-count">0 words</div>
+                        </div>
+                        
+                        <div class="planner-section">
+                            <h3>🏁 Conclusion Strategy</h3>
+                            <textarea placeholder="How will you synthesize your arguments and restate your extent of agreement?" id="conclusion-strategy" onkeyup="updateWordCount('conclusion-strategy')"></textarea>
+                            <div class="word-count" id="conclusion-strategy-count">0 words</div>
+                        </div>
+                        
+                        <div class="planner-section">
+                            <h3>📊 I&S Criteria Self-Assessment</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                                <div>
+                                    <h4>📚 Criterion A Score (0-8):</h4>
+                                    <input type="range" id="criteria-a" min="0" max="8" value="4" oninput="updateCriteriaDisplay('a')" style="width: 100%;">
+                                    <div style="text-align: center;"><strong id="score-a">4</strong>/8</div>
+                                    <textarea placeholder="What terminology will you use? List key concepts and examples..." id="criteria-a-notes" style="min-height: 60px; margin-top: 10px;" onkeyup="updateWordCount('criteria-a-notes')"></textarea>
+                                    <div class="word-count" id="criteria-a-notes-count">0 words</div>
+                                </div>
+                                
+                                <div>
+                                    <h4>🗣️ Criterion C Score (0-8):</h4>
+                                    <input type="range" id="criteria-c" min="0" max="8" value="4" oninput="updateCriteriaDisplay('c')" style="width: 100%;">
+                                    <div style="text-align: center;"><strong id="score-c">4</strong>/8</div>
+                                    <textarea placeholder="How will you structure and communicate effectively?" id="criteria-c-notes" style="min-height: 60px; margin-top: 10px;" onkeyup="updateWordCount('criteria-c-notes')"></textarea>
+                                    <div class="word-count" id="criteria-c-notes-count">0 words</div>
+                                </div>
+                                
+                                <div>
+                                    <h4>🔍 Criterion D Score (0-8):</h4>
+                                    <input type="range" id="criteria-d" min="0" max="8" value="4" oninput="updateCriteriaDisplay('d')" style="width: 100%;">
+                                    <div style="text-align: center;"><strong id="score-d">4</strong>/8</div>
+                                    <textarea placeholder="What perspectives will you analyze? How will you evaluate sources?" id="criteria-d-notes" style="min-height: 60px; margin-top: 10px;" onkeyup="updateWordCount('criteria-d-notes')"></textarea>
+                                    <div class="word-count" id="criteria-d-notes-count">0 words</div>
+                                </div>
+                            </div>
+                            <div style="text-align: center; margin: 15px 0; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                <h4>Overall Target Score: <span id="total-score">12</span>/24</h4>
+                                <div style="background: linear-gradient(90deg, #e74c3c, #f39c12, #f1c40f, #2ecc71); height: 20px; border-radius: 10px; margin: 10px 0;">
+                                    <div id="score-indicator" style="width: 50%; height: 100%; background: rgba(255,255,255,0.8); border-radius: 10px; transition: width 0.3s;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="planning-progress"></div>
+                        </div>
+                        <p style="text-align: center; color: #7f8c8d;">Planning Progress: <span id="progress-text">0%</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tips Tab -->
+            <div id="tips" class="tab-content">
+                <div class="section">
+                    <h2>Professional Writing Tips</h2>
+                    
+                    <ul class="tips-list">
+                        <li><strong>🎯 Be Specific with Your Extent:</strong> Don't just say "I partially agree." Specify whether you agree to a "large extent," "moderate extent," or "limited extent" and explain why.</li>
+                        
+                        <li><strong>📊 Balance Your Arguments:</strong> Even if you strongly agree, acknowledge and address counterarguments to demonstrate critical thinking.</li>
+                        
+                        <li><strong>🔗 Use Academic Language:</strong> Replace casual phrases like "I think" with "The evidence suggests" or "Analysis indicates."</li>
+                        
+                        <li><strong>📈 Prioritize Your Evidence:</strong> Lead with your strongest argument, follow with supporting points, then address counterarguments.</li>
+                        
+                        <li><strong>⚖️ Show Evaluation Skills:</strong> Don't just present facts—analyze their significance and limitations.</li>
+                        
+                        <li><strong>🔄 Link Everything Back:</strong> Every paragraph should clearly connect to your thesis statement and overall argument.</li>
+                        
+                        <li><strong>📝 Write Clear Topic Sentences:</strong> Each paragraph should begin with a sentence that clearly states its main argument.</li>
+                        
+                        <li><strong>🎨 Vary Your Sentence Structure:</strong> Mix short, impactful sentences with longer, more complex ones for better flow.</li>
+                        
+                        <li><strong>📚 Use Current Examples:</strong> Recent case studies and contemporary evidence strengthen your arguments.</li>
+                        
+                        <li><strong>🔍 Proofread for Transitions:</strong> Ensure smooth flow between ideas using appropriate connecting words and phrases.</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <h3>🎯 Final Quality Check</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                            <div><input type="checkbox"> Clear thesis statement</div>
+                            <div><input type="checkbox"> Balanced arguments</div>
+                            <div><input type="checkbox"> Strong evidence</div>
+                            <div><input type="checkbox"> Logical flow</div>
+                            <div><input type="checkbox"> Proper transitions</div>
+                            <div><input type="checkbox"> PEEL structure used</div>
+                            <div><input type="checkbox"> Counter-arguments addressed</div>
+                            <div><input type="checkbox"> Clear conclusion</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- I&S Criteria Tab -->
+            <div id="criteria" class="tab-content">
+                <div class="section">
+                    <h2>📊 Individuals & Societies Assessment Criteria (A, C, D)</h2>
+                    
+                    <div class="highlight">
+                        <h3>🎯 Your Goal: Demonstrate Excellence Across All Criteria</h3>
+                        <p>Each criterion builds upon the others to create a comprehensive, high-quality essay that meets I&S academic standards.</p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; margin: 20px 0;">
+                        <div class="section" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #2c3e50;">
+                            <h3>📚 Criterion A: Knowing & Understanding (Max: 8)</h3>
+                            <h4>Requirements:</h4>
+                            <ul style="margin: 15px 0; padding-left: 20px;">
+                                <li><strong>Wide Range of Terminology:</strong> Use subject-specific vocabulary accurately and in proper context</li>
+                                <li><strong>Knowledge & Understanding:</strong> Show deep comprehension through developed descriptions, explanations, and examples</li>
+                            </ul>
+                            
+                            <div style="background: rgba(255,255,255,0.3); padding: 15px; border-radius: 8px; margin: 10px 0;">
+                                <h4>✅ Success Strategies:</h4>
+                                <ul style="padding-left: 20px;">
+                                    <li>Define key terms precisely</li>
+                                    <li>Use academic vocabulary consistently</li>
+                                    <li>Demonstrate conceptual understanding</li>
+                                    <li>Provide detailed, accurate explanations</li>
+                                    <li>Include relevant, specific examples</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="section" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2c3e50;">
+                            <h3>🗣️ Criterion C: Communicating (Max: 8)</h3>
+                            <h4>Requirements:</h4>
+                            <ul style="margin: 15px 0; padding-left: 20px;">
+                                <li><strong>Effective Communication:</strong> Use appropriate style for academic audience and essay purpose</li>
+                                <li><strong>Proper Structure:</strong> Organize information logically in specified essay format</li>
+                            </ul>
+                            
+                            <div style="background: rgba(255,255,255,0.3); padding: 15px; border-radius: 8px; margin: 10px 0;">
+                                <h4>✅ Success Strategies:</h4>
+                                <ul style="padding-left: 20px;">
+                                    <li>Use formal, academic language</li>
+                                    <li>Follow clear essay structure (intro, body, conclusion)</li>
+                                    <li>Maintain logical flow between ideas</li>
+                                    <li>Use appropriate transition words</li>
+                                    <li>Write for academic audience</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="section" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #2c3e50;">
+                            <h3>🔍 Criterion D: Critical Thinking (Max: 8)</h3>
+                            <h4>Requirements:</h4>
+                            <ul style="margin: 15px 0; padding-left: 20px;">
+                                <li><strong>Detailed Discussion:</strong> Complete analysis of concepts, issues, models, and theories</li>
+                                <li><strong>Synthesis:</strong> Combine information to create valid, well-supported arguments</li>
+                                <li><strong>Source Analysis:</strong> Evaluate sources for origin, purpose, value, and limitations</li>
+                                <li><strong>Multiple Perspectives:</strong> Interpret different viewpoints and their implications</li>
+                            </ul>
+                            
+                            <div style="background: rgba(255,255,255,0.3); padding: 15px; border-radius: 8px; margin: 10px 0;">
+                                <h4>✅ Success Strategies:</h4>
+                                <ul style="padding-left: 20px;">
+                                    <li>Analyze concepts thoroughly, not just describe</li>
+                                    <li>Connect multiple sources to support arguments</li>
+                                    <li>Question source reliability and bias</li>
+                                    <li>Consider alternative viewpoints fairly</li>
+                                    <li>Draw well-reasoned conclusions</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="template-box">
+                        <h3>🏆 Excellence Indicators Checklist</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0;">
+                            <div>
+                                <h4 style="color: #ffeb3b;">📚 Criterion A Excellence:</h4>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="terminology-range"> <label for="terminology-range">Used wide range of subject-specific terminology</label>
+                                </div>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="terminology-context"> <label for="terminology-context">Applied terminology accurately in context</label>
+                                </div>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="developed-descriptions"> <label for="developed-descriptions">Provided developed descriptions and explanations</label>
+                                </div>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="relevant-examples"> <label for="relevant-examples">Included relevant, specific examples</label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="color: #ffeb3b;">🗣️ Criterion C Excellence:</h4>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="appropriate-style"> <label for="appropriate-style">Used appropriate academic style</label>
+                                </div>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="clear-structure"> <label for="clear-structure">Structured essay in proper format</label>
+                                </div>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="logical-flow"> <label for="logical-flow">Maintained logical information flow</label>
+                                </div>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="audience-purpose"> <label for="audience-purpose">Addressed audience and purpose effectively</label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="color: #ffeb3b;">🔍 Criterion D Excellence:</h4>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="detailed-discussion"> <label for="detailed-discussion">Completed detailed discussion of concepts</label>
+                                </div>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="synthesized-info"> <label for="synthesized-info">Synthesized information for strong arguments</label>
+                                </div>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="analyzed-sources"> <label for="analyzed-sources">Analyzed sources for value and limitations</label>
+                                </div>
+                                <div style="margin: 10px 0;">
+                                    <input type="checkbox" id="multiple-perspectives"> <label for="multiple-perspectives">Interpreted multiple perspectives thoroughly</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h3>🎯 Applying Criteria to Your "Discuss to What Extent" Essay</h3>
+                        
+                        <h4 style="color: #ffeb3b;">Criterion A in Action:</h4>
+                        <p><strong>Instead of:</strong> "Cities are getting warmer."</p>
+                        <p><strong>Write:</strong> "Urban areas experience the <em>urban heat island effect</em>, where <em>anthropogenic heat sources</em> and reduced <em>albedo</em> from concrete surfaces create temperature differentials of 2-5°C compared to surrounding rural areas, as demonstrated in Tokyo's metropolitan region."</p>
+                        
+                        <h4 style="color: #ffeb3b;">Criterion C in Action:</h4>
+                        <p><strong>Academic Structure:</strong> Use formal transitions like "Furthermore, empirical evidence suggests..." rather than "Also, I think..."</p>
+                        <p><strong>Logical Organization:</strong> Each paragraph follows PEEL structure and connects clearly to your thesis statement.</p>
+                        
+                        <h4 style="color: #ffeb3b;">Criterion D in Action:</h4>
+                        <p><strong>Critical Analysis:</strong> "While Johnson's 2019 study provides valuable quantitative data on urban planning effectiveness, its focus solely on developed nations limits its applicability to rapidly urbanizing cities in the Global South, where informal settlements present different challenges."</p>
+                        <p><strong>Multiple Perspectives:</strong> "Environmental scientists emphasize technical solutions, while social geographers argue that community engagement is equally crucial for sustainable urban development."</p>
+                    </div>
+                    
+                    <div class="highlight">
+                        <h3>⚡ Quick Reference: Terminology Bank</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 15px 0;">
+                            <div><strong>Geography:</strong> spatial distribution, demographic transition, sustainability, urbanization</div>
+                            <div><strong>Economics:</strong> globalization, comparative advantage, economic development, trade liberalization</div>
+                            <div><strong>Politics:</strong> governance, legitimacy, sovereignty, civil society</div>
+                            <div><strong>Analysis:</strong> correlation, causation, significant, empirical evidence</div>
+                            <div><strong>Evaluation:</strong> validity, reliability, bias, limitations, implications</div>
+                            <div><strong>Perspective:</strong> stakeholder, viewpoint, paradigm, framework, context</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        function updateWordCount(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.value;
+            const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            document.getElementById(elementId + '-count').textContent = wordCount + ' words';
+            
+            updatePlanningProgress();
+        }
+        
+        function updateExtentDisplay() {
+            const slider = document.getElementById('extent-slider');
+            const percentage = slider.value;
+            const percentageDisplay = document.getElementById('extent-percentage');
+            const descriptionDisplay = document.getElementById('extent-description');
+            
+            percentageDisplay.textContent = percentage + '%';
+            
+            let description, color;
+            if (percentage <= 20) {
+                description = 'To No Extent';
+                color = '#e74c3c';
+            } else if (percentage <= 40) {
+                description = 'To a Limited Extent';
+                color = '#f57c00';
+            } else if (percentage <= 60) {
+                description = 'To a Moderate Extent';
+                color = '#f9a825';
+            } else if (percentage <= 80) {
+                description = 'To a Large Extent';
+                color = '#4caf50';
+            } else {
+                description = 'To a Great Extent';
+                color = '#0277bd';
+            }
+            
+            descriptionDisplay.textContent = description;
+            descriptionDisplay.style.color = color;
+            percentageDisplay.style.color = color;
+        }
+        
+        function updateCriteriaDisplay(criterion) {
+            const slider = document.getElementById(`criteria-${criterion}`);
+            const score = slider.value;
+            document.getElementById(`score-${criterion}`).textContent = score;
+            
+            // Update total score
+            const totalA = parseInt(document.getElementById('criteria-a').value);
+            const totalC = parseInt(document.getElementById('criteria-c').value);
+            const totalD = parseInt(document.getElementById('criteria-d').value);
+            const totalScore = totalA + totalC + totalD;
+            
+            document.getElementById('total-score').textContent = totalScore;
+            
+            // Update score indicator
+            const percentage = (totalScore / 24) * 100;
+            document.getElementById('score-indicator').style.width = percentage + '%';
+        }
+        
+        function updatePlanningProgress() {
+            const planningFields = ['essay-question', 'extent-justification', 'supporting', 'counter', 'evidence', 'conclusion-strategy'];
+            let completedFields = 0;
+            
+            planningFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field && field.value.trim() !== '') {
+                    completedFields++;
+                }
+            });
+            
+            const percentage = Math.round((completedFields / planningFields.length) * 100);
+            document.getElementById('planning-progress').style.width = percentage + '%';
+            document.getElementById('progress-text').textContent = percentage + '%';
+        }
+        
+        // Add some interactivity to checkboxes
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        this.parentElement.style.background = 'linear-gradient(120deg, #a8e6cf 0%, #dcedc1 100%)';
+                        this.parentElement.style.transform = 'scale(1.02)';
+                    } else {
+                        this.parentElement.style.background = 'white';
+                        this.parentElement.style.transform = 'scale(1)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
